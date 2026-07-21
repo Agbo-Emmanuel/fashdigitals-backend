@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Purchase Confirmation</title>
+    <style>
+      body {
+        width: 100%;
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f4;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 20px;
+      }
+
+      .header {
+        width: 200px;
+        height: 100px;
+        border-radius: 6px;
+        margin: 20px auto;
+        text-align: center;
+      }
+
+      .header img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .content h3 {
+        font-size: 20px;
+        margin: 0 0 10px;
+      }
+
+      .content p {
+        font-size: 15px;
+        line-height: 24px;
+        color: #333;
+        margin: 10px 0;
+      }
+
+      .banner {
+        display: block;
+        background: #e7f7ff;
+        border-left: 4px solid #1d8cf8;
+        padding: 16px;
+        margin: 20px 0;
+        border-radius: 6px;
+        color: #0f3a66;
+        font-weight: 600;
+      }
+
+      .receipt {
+        background: #f8f9fb;
+        border-radius: 8px;
+        padding: 18px;
+        margin: 20px 0;
+      }
+
+      .receipt-item {
+        display: flex;
+        justify-content: space-between;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .receipt-item.total {
+        border-top: 1px solid #d8dbe0;
+        padding-top: 12px;
+        margin-top: 12px;
+        font-weight: 700;
+        color: #000;
+      }
+
+      .footer {
+        margin-top: 30px;
+        padding-top: 16px;
+        border-top: 1px solid #e0e0e0;
+        color: #666;
+      }
+
+      .footer p {
+        margin: 6px 0;
+        font-size: 13px;
+      }
+
+      .highlight {
+        font-weight: 600;
+        color: #000;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <img src="https://i.imgur.com/oVeIp5B.png" alt="logo" />
+      </div>
+
+      <div class="content">
+        <h3>Stock Purchase Confirmed</h3>
+        <p>Hi <span class="highlight">{{fullName}}</span>,</p>
+        <p>
+          Your order has been completed successfully. Below is the receipt for
+          your recent purchase.
+        </p>
+      </div>
+
+      <div class="banner">
+        Purchase confirmed for
+        <span class="highlight">{{companyName}}</span> ({{symbol}})
+      </div>
+
+      <div class="receipt">
+        <div class="receipt-item">
+          <span>Shares:</span>
+          <span>{{shares}}</span>
+        </div>
+        <div class="receipt-item">
+          <span>Price per Share:</span>
+          <span>${{pricePerShare}}</span>
+        </div>
+        <div class="receipt-item">
+          <span>Subtotal:</span>
+          <span>${{subtotal}}</span>
+        </div>
+        <div class="receipt-item">
+          <span>Commission:</span>
+          <span>${{commission}}</span>
+        </div>
+        <div class="receipt-item total">
+          <span>Total Paid:</span>
+          <span>${{totalAmount}}</span>
+        </div>
+      </div>
+
+      <div class="content">
+        <p><strong>Updated holdings:</strong></p>
+        <p>
+          You now own <span class="highlight">{{newShares}}</span> shares of
+          <span class="highlight">{{companyName}}</span> with an average cost of
+          <span class="highlight">${{newAvgCost}}</span> per share.
+        </p>
+        <p>
+          Current holding value:
+          <span class="highlight">${{holdingCurrentValue}}</span>
+        </p>
+      </div>
+
+      <div class="footer">
+        <p>
+          If you did not authorize this transaction, please contact support
+          immediately.
+        </p>
+        <p>Thank you for trading with Trading View.</p>
+      </div>
+    </div>
+  </body>
+</html>

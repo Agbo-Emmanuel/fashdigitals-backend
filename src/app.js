@@ -1,6 +1,6 @@
-const express = require('express');
-const cors = require('cors');
-require('dotenv').config();
+const express = require("express");
+const cors = require("cors");
+require("dotenv").config();
 
 const app = express();
 
@@ -28,12 +28,14 @@ app.use(
 app.use(express.json());
 
 // Routes
-const blogRoutes = require('./routes/blogRoutes');
-app.use('/api/blogs', blogRoutes);
+const blogRoutes = require("./routes/blogRoutes");
+const userRoutes = require("./routes/userRoutes");
+app.use("/api/blogs", blogRoutes);
+app.use("/api/users", userRoutes);
 
 // Test Route
-app.get('/', (req, res) => {
-  res.send('Backend is running...');
+app.get("/", (req, res) => {
+  res.send("Backend is running...");
 });
 
 module.exports = app;
