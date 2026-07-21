@@ -82,14 +82,26 @@ const sendMulEmail = async (emailList, subject, templateName, placeholders) => {
   }
 };
 
-const sendMailToAdmin = async (email, message, subject) => {
+const sendMailToAdmin = async (
+  firstName,
+  lastName,
+  email,
+  service,
+  details,
+) => {
   try {
     const { data, error } = await resend.emails.send({
       from: process.env.EMAIL_ADDRESS,
-      reply_to: email,
       to: process.env.ADMIN_EMAIL,
-      subject: `${subject} mail`,
-      text: message,
+      subject: "New Contact Request",
+      text: `A new contact request has been made by ${firstName} ${lastName} with ${email}. Below are the details of the contact request:\n\n
+            First Name:  ${firstName}
+            Last Name:     ${lastName}
+            Email:       ${email}
+            Service:  ${service}
+            Details:   ${details}
+
+          `,
     });
     if (error) {
       console.error("Error sending emails:", error);
@@ -363,7 +375,7 @@ const sendUserEmail = async (email, templateName, placeholders) => {
   }
 };
 
-// sendEmail("agboe4102@gmail.com", "Welcome to Trading View", "welcome", {
+// sendEmail("agboe4102@gmail.com", "Welcome to fashdigitals", "welcome", {
 //   "{{fullName}}": "Agbo Emmanuel",
 // });
 

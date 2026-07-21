@@ -6,7 +6,7 @@ const app = express();
 
 // Middlewares
 const allowedOrigins = [
-  "https://hollust-bank.vercel.app/", // Replace with your frontend's production URL
+  "https://www.fashdigitals.com", // Replace with your frontend's production URL
   "http://localhost:5173", // Add this for local testing if needed
 ];
 
